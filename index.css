@@ -1,0 +1,706 @@
+:root {
+    --primary-color: #3498db;
+    --primary-hover-color: #2980b9;
+    --secondary-color: #7f8c8d;
+    --secondary-hover-color: #6c7a7b;
+    --danger-color: #e74c3c;
+    --success-color: #27ae60;
+
+    /* Light Theme */
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --secondary-text-color: #555;
+    --header-bg-color: var(--primary-color);
+    --header-text-color: white;
+    --panel-bg-color: #fff;
+    --panel-dashed-border-color: #ccc;
+    --border-color: #ddd;
+    --input-bg-color: #fff;
+    --input-border-color: #ccc;
+    --legend-color: var(--primary-color);
+    --main-content-header-color: #2c3e50;
+}
+
+body.dark-mode {
+    /* Dark Theme */
+    --bg-color: #2c3e50;
+    --text-color: #ecf0f1;
+    --secondary-text-color: #bdc3c7;
+    --header-bg-color: #34495e;
+    --header-text-color: white;
+    --panel-bg-color: #34495e;
+    --panel-dashed-border-color: #566f8a;
+    --border-color: #4a627a;
+    --input-bg-color: #4a627a;
+    --input-border-color: #566f8a;
+    --legend-color: var(--primary-color);
+    --main-content-header-color: #ecf0f1;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 10px;
+    transition: background-color 0.3s, color 0.3s;
+    text-align: center; /* Center align content by default */
+}
+
+.header {
+    background-color: var(--header-bg-color);
+    color: var(--header-text-color);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--primary-hover-color);
+    margin: -10px -10px 20px -10px;
+}
+
+.header-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-content h1 {
+    margin: 0;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* Dark Mode Toggle Switch */
+.theme-switch-wrapper {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.search-results-list {
+    margin-top: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--panel-bg-color);
+}
+
+.search-result-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: rgba(0,0,0,0.1);
+}
+.search-result-item small {
+    color: var(--secondary-text-color);
+}
+.search-result-item .result-actions {
+    display: flex;
+    gap: 10px;
+}
+.search-result-item .result-actions button {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* New Card Layout for index.html */
+.card-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--panel-bg-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+
+.card-section h2 {
+    font-size: 1.8em;
+    color: var(--main-content-header-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+.card-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    flex: 1;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    color: var(--primary-color);
+    font-size: 1.4em;
+}
+
+.card p {
+    margin: 0;
+    color: var(--secondary-text-color);
+}
+.search-result-item .result-actions button {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+
+.report-header {
+    display: flex; /* Gawing Flex Container */
+    align-items: center; /* I-center ang mga item nang patayo */
+    justify-content: center; /* I-center ang mga item nang pahalang */
+    gap: 20px; /* Magdagdag ng espasyo sa pagitan ng logo at text */
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center; /* Pwede itong tanggalin, pero mas safe */
+    position: relative;
+}
+.report-header .logo {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+    
+    /* NEW: Idagdag ang background color ng body (#f4f7f6) dito */
+    background-color: var(--bg-color); 
+    
+    /* Maaari mo ring tanggalin ang drop-shadow filter, hindi ito kailangan */
+    /* filter: drop-shadow(0 0 0 transparent); */
+    border-radius: 50%;
+}
+
+.report-header h1 {
+    color: var(--main-content-header-color);
+    margin: 0;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 20px auto;
+    text-align: left; /* Reset text-align for report pages */
+}
+
+/* Layout for Form and Image Panel */
+.report-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.form-panel { 
+    flex: 3; 
+} 
+
+.image-panel {
+    flex: 2;
+    border: 2px dashed var(--panel-dashed-border-color);
+    border-radius: 5px;
+    padding: 15px;
+    background-color: var(--panel-bg-color);
+    height: fit-content;
+}
+
+.image-preview {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+/* Style for drag-over effect */
+.drag-over {
+    border: 2px dashed var(--primary-color) !important;
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* Generic Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--panel-bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 90vw;
+    max-height: 90vh;
+    text-align: center;
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 8px solid #f3f3f3; /* Light grey */
+    border-top: 8px solid var(--primary-color); /* Blue */
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Form Elements Styling */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--secondary-text-color);
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+legend {
+    font-weight: bold;
+    color: var(--legend-color);
+    padding: 0 10px;
+}
+
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-bottom: 15px; /* Dinagdagan ang espasyo sa ilalim ng bawat input */
+    background-color: var(--input-bg-color);
+    color: var(--text-color);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Findings Table (NEW STRUCTURE) */
+.findings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.findings-table th {
+    font-weight: bold;
+    color: #34495e;
+    padding: 8px 15px;
+    border-bottom: 2px solid #eee;
+    text-align: left;
+}
+
+.findings-table td {
+    padding: 5px 0;
+    vertical-align: middle;
+}
+
+.findings-table .structure-label {
+    font-weight: 600;
+    color: var(--secondary-text-color);
+    padding-right: 15px;
+}
+
+.findings-table td input[type="text"],
+.findings-table td select {
+    margin-bottom: 0; /* Remove margin-bottom inside table cell */
+}
+
+.findings-table tr:nth-child(even) {
+    background-color: rgba(0,0,0,0.05);
+}
+
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.actions button, button {
+    padding: 12px 24px;
+    margin: 0; /* Reset margin, use gap instead */
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover-color));
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 150px; /* Uniform width for main buttons */
+}
+
+.actions button:hover, button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.actions button:active, button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Secondary Buttons (Grey) */
+#clearFormBtn, #clearSignatureBtn, #resetLeftLogoBtn, #resetRightLogoBtn, #cancelCropButton, #cancelPrintBtn, #closePdfPreviewBtn, #closeNativePrintPreviewBtn, #cancelSignatureBtn, #closeVideoBtn {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d) !important;
+}
+
+/* Back to Menu Button Style */
+.back-button {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--secondary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+.back-button:hover {
+    background-color: var(--secondary-hover-color);
+}
+
+/* Danger Buttons (Red) */
+.btn-danger {
+    background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+}
+
+/* Print-specific styles */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #fff;
+        color: #000; /* Ensure text is black for printing */
+    }
+    .no-print {
+        display: none !important;
+    }
+    #printDiv {
+        display: block !important;
+        margin: 0;
+    }
+    .print-header-container {
+        display: flex;
+        justify-content: space-between; /* Para magkahiwalay ang mga items */
+        align-items: center;
+        margin-bottom: 0;
+        padding: 0 10px; /* Magdagdag ng kaunting padding sa gilid */
+    }
+    .print-logo-side {
+        width: 120px;
+        height: 120px;
+        object-fit: cover; /* Para ma-crop as circle at hindi ma-stretch */
+        border-radius: 50%; /* Gawing bilog ang mga logo */
+    }
+    .header-text-block {
+        text-align: center;
+        flex-grow: 1; /* Para gamitin ang natitirang espasyo */
+        padding: 0 15px; /* Espasyo sa pagitan ng text at logos */
+    }
+    .new-header-text {
+        font-weight: bold;
+        font-size: 14px; /* Pwede mong i-adjust kung masyadong malaki/maliit */
+        margin-bottom: 5px;
+        line-height: 1.2;
+    }
+    .clinic-info {
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .print-hr {
+        border: 0;
+        border-top: 1px solid #ccc;
+        margin-bottom: 0;
+    }
+    @page {
+        margin: 0.3cm; /* Bawasan pa ang page margin para mas maraming espasyo */
+    }
+    
+    #printDiv .image-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); /* 3-4 columns, adjust minmax as needed */
+        gap: 5px; /* Maliit na gap sa pagitan ng images */
+        margin-bottom: 5px;
+    }
+    #printDiv .image-grid img {
+        width: 100%;
+        border: none;
+        border-radius: 4px;
+        height: 120px; /* In-adjust ang height para umakyat ang physician section */
+        /* aspect-ratio: 1 / 1; <-- Tinanggal para hindi maging square */
+        object-fit: contain;
+        page-break-inside: avoid;
+        margin-bottom: 0; /* Tanggalin ang margin sa ilalim ng bawat image */
+        background-color: #f0f0f0;
+    }
+
+    .image-print-container {
+        margin-top: 0;
+    }
+
+    .doctor-signature-section {
+        margin-top: 5px; /* Gawing mas maliit pa ang espasyo sa itaas ng pirma */
+        page-break-inside: avoid;
+    }
+}
+
+/* Sticky Header Preview in Settings */
+.sticky-header-preview {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--panel-bg-color);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin: -20px -20px 20px -20px; /* Counteract card padding to go full width */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Tutorial Mode Styles */
+.tutorial-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    display: none;
+}
+
+.tutorial-active-element {
+    position: relative;
+    z-index: 10000 !important;
+    box-shadow: 0 0 0 4px #fff, 0 0 15px rgba(0,0,0,0.5) !important;
+    pointer-events: none; /* Prevent clicking while in tutorial */
+    transition: all 0.3s ease;
+}
+
+.tutorial-tooltip {
+    position: absolute;
+    background-color: white;
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    width: 280px;
+    z-index: 10001;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    font-size: 14px;
+    line-height: 1.5;
+    display: none;
+    text-align: left;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tutorial-tooltip h4 {
+    margin-top: 0;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.tutorial-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.tutorial-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tutorial-next {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover-color));
+    color: white;
+}
+
+.tutorial-skip {
+    background: transparent;
+    color: #777;
+    border: 1px solid #ddd;
+}
+.tutorial-skip:hover {
+    background: #f5f5f5;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Add this at the end)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Stack the main report layout (Form on top, Images below) */
+    .report-layout {
+        flex-direction: column;
+    }
+
+    .image-panel {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Adjust Header for Mobile */
+    .report-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .report-header h1 {
+        font-size: 1.5em;
+    }
+
+    .report-header .logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    /* Stack Action Buttons */
+    .actions {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .actions button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    /* Adjust Card Container on Index Page */
+    .card-container {
+        flex-direction: column;
+    }
+
+    /* Adjust Modal Widths */
+    .modal-content {
+        width: 95% !important;
+        max-width: 95% !important;
+        padding: 15px;
+    }
+}
